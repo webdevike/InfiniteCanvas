@@ -32,6 +32,10 @@ final class InputHandler {
     /// This array is fully replaced each frame, never appended.
     private(set) var predictedPoints: [StrokePoint] = []
 
+    /// True when a stroke has just been completed and is ready to commit to the offscreen texture.
+    /// Cleared by `consumeCompletedStroke()`.
+    private(set) var strokeCompleted: Bool = false
+
     // MARK: - Private state
 
     private enum GestureType {
@@ -106,6 +110,7 @@ final class InputHandler {
         if gestureType == .drawing {
             committedPoints.append(makeStrokePoint(from: sample))
             predictedPoints = []
+            strokeCompleted = true  // Signal that this stroke is ready to commit
         }
         reset()
     }
@@ -114,7 +119,21 @@ final class InputHandler {
     func touchesCancelled() {
         committedPoints = []
         predictedPoints = []
+        strokeCompleted = false
         reset()
+    }
+
+    /// Consumes a completed stroke and returns its points for offscreen texture commit.
+    ///
+    /// Returns the completed points and clears `committedPoints`, `predictedPoints`, and
+    /// `strokeCompleted`. Returns nil if no stroke was completed since last call.
+    func consumeCompletedStroke() -> [StrokePoint]? {
+        guard strokeCompleted else { return nil }
+        strokeCompleted = false
+        let points = committedPoints
+        committedPoints = []
+        predictedPoints = []
+        return points
     }
 
     // MARK: - Private helpers

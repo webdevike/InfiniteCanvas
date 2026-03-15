@@ -8,8 +8,11 @@ import MetalKit
 /// SwiftUI state churn on the hot gesture path (research pitfall #4).
 struct CanvasMetalView: UIViewRepresentable {
 
+    /// Tool selection state — drives pen vs eraser pipeline selection.
+    let toolState: ToolState
+
     func makeCoordinator() -> Coordinator {
-        Coordinator()
+        Coordinator(toolState: toolState)
     }
 
     func makeUIView(context: Context) -> CanvasTouchView {
@@ -20,8 +23,8 @@ struct CanvasMetalView: UIViewRepresentable {
         let canvasTouchView = CanvasTouchView(frame: .zero, device: device)
 
         // LOCKED: on-demand rendering
-        canvasTouchView.isPaused = true
-        canvasTouchView.enableSetNeedsDisplay = true
+        canvasTouchView.isPaused = false          // continuous rendering for stroke animation
+        canvasTouchView.enableSetNeedsDisplay = false
 
         // LOCKED: pixel format
         canvasTouchView.colorPixelFormat = .bgra8Unorm
@@ -61,9 +64,6 @@ struct CanvasMetalView: UIViewRepresentable {
         pinchGesture.delegate = coordinator
         canvasTouchView.addGestureRecognizer(pinchGesture)
 
-        // Initial render
-        canvasTouchView.setNeedsDisplay()
-
         return canvasTouchView
     }
 
@@ -86,8 +86,15 @@ struct CanvasMetalView: UIViewRepresentable {
         /// The input handler for touch-to-stroke conversion.
         let inputHandler = InputHandler(camera: Camera(x: 0, y: 0, z: 1.0))
 
+        /// Tool selection state for pen/eraser pipeline selection.
+        let toolState: ToolState
+
         /// Weak reference to the CanvasTouchView for triggering on-demand renders.
         weak var mtkView: CanvasTouchView?
+
+        init(toolState: ToolState) {
+            self.toolState = toolState
+        }
 
         // MARK: - Gesture Handlers
 
@@ -99,7 +106,6 @@ struct CanvasMetalView: UIViewRepresentable {
             renderer.camera = camera
             // Keep InputHandler camera in sync for accurate coordinate conversion
             inputHandler.camera = camera
-            mtkView?.setNeedsDisplay()
         }
 
         @objc func handlePinch(_ gesture: UIPinchGestureRecognizer) {
@@ -110,7 +116,6 @@ struct CanvasMetalView: UIViewRepresentable {
             renderer.camera = camera
             // Keep InputHandler camera in sync for accurate coordinate conversion
             inputHandler.camera = camera
-            mtkView?.setNeedsDisplay()
         }
 
         // MARK: - UIGestureRecognizerDelegate
@@ -121,14 +126,87 @@ struct CanvasMetalView: UIViewRepresentable {
             return true
         }
 
-        // MARK: - MTKViewDelegate (forwarding to Renderer)
+        // MARK: - MTKViewDelegate
 
         func draw(in view: MTKView) {
+            // Step 1: Check for completed stroke and commit to offscreen texture
+            if let completedPoints = inputHandler.consumeCompletedStroke() {
+                if completedPoints.count >= 2 {
+                    let positions = completedPoints.map { SIMD2<Double>($0.x, $0.y) }
+                    let widths = (0..<completedPoints.count).map {
+                        CurveFitter.strokeWidth(at: $0, points: completedPoints)
+                    }
+                    let smoothed = CurveFitter.catmullRomSpline(points: positions)
+                    let smoothedWidths = interpolateWidths(
+                        original: widths,
+                        originalCount: positions.count,
+                        smoothedCount: smoothed.count
+                    )
+                    let color = SIMD4<Float>(0.1, 0.1, 0.1, 1.0)
+                    let vertices = MeshGenerator.buildMesh(
+                        points: smoothed,
+                        widths: smoothedWidths,
+                        camera: camera,
+                        color: color
+                    )
+                    renderer?.commitStroke(vertices: vertices,
+                                           isEraser: toolState.activeTool == .eraser)
+                }
+                renderer?.clearActiveStroke()
+            }
+
+            // Step 2: Build active stroke preview from current in-progress input
+            let committed = inputHandler.committedPoints
+            let predicted = inputHandler.predictedPoints
+            let allPoints = committed + predicted
+
+            if allPoints.count >= 2 {
+                let positions = allPoints.map { SIMD2<Double>($0.x, $0.y) }
+                let widths = (0..<allPoints.count).map {
+                    CurveFitter.strokeWidth(at: $0, points: allPoints)
+                }
+                let smoothed = CurveFitter.catmullRomSpline(points: positions)
+                let smoothedWidths = interpolateWidths(
+                    original: widths,
+                    originalCount: positions.count,
+                    smoothedCount: smoothed.count
+                )
+                let color = SIMD4<Float>(0.1, 0.1, 0.1, 1.0)
+                let vertices = MeshGenerator.buildMesh(
+                    points: smoothed,
+                    widths: smoothedWidths,
+                    camera: camera,
+                    color: color
+                )
+                renderer?.updateActiveStroke(vertices: vertices)
+            } else {
+                renderer?.clearActiveStroke()
+            }
+
+            // Step 3: Render frame
             renderer?.draw(in: view)
         }
 
         func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
             renderer?.mtkView(view, drawableSizeWillChange: size)
+        }
+
+        // MARK: - Private helpers
+
+        /// Linear interpolation of widths from original point count to smoothed point count.
+        ///
+        /// CurveFitter produces many more points than the original input; this maps
+        /// original per-point widths onto the smoothed curve proportionally.
+        private func interpolateWidths(original: [Float], originalCount: Int, smoothedCount: Int) -> [Float] {
+            guard smoothedCount > 0, originalCount > 0 else { return [] }
+            return (0..<smoothedCount).map { i in
+                let t = Float(i) / max(1, Float(smoothedCount - 1))
+                let srcIdx = t * Float(originalCount - 1)
+                let lo = Int(srcIdx)
+                let hi = min(lo + 1, originalCount - 1)
+                let frac = srcIdx - Float(lo)
+                return original[lo] * (1 - frac) + original[hi] * frac
+            }
         }
     }
 }
