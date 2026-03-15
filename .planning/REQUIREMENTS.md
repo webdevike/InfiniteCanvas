@@ -55,9 +55,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Persistence
 
-- [ ] **PERS-01**: Strokes persist to SQLite database on completion (background queue)
-- [ ] **PERS-02**: SQLite R*Tree virtual table enables spatial queries for viewport loading
-- [ ] **PERS-03**: Stroke points are stored as packed BLOB data for efficient I/O
+- [x] **PERS-01**: Strokes persist to SQLite database on completion (background queue)
+- [x] **PERS-02**: SQLite R*Tree virtual table enables spatial queries for viewport loading
+- [x] **PERS-03**: Stroke points are stored as packed BLOB data for efficient I/O
 - [ ] **PERS-04**: Strokes load on demand per viewport when navigating the canvas
 
 ### UX
@@ -135,9 +135,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STRK-04 | Phase 3 | Complete |
 | TOOL-01 | Phase 3 | Complete |
 | TOOL-02 | Phase 3 | Complete |
-| PERS-01 | Phase 4 | Pending |
-| PERS-02 | Phase 4 | Pending |
-| PERS-03 | Phase 4 | Pending |
+| PERS-01 | Phase 4 | Complete |
+| PERS-02 | Phase 4 | Complete |
+| PERS-03 | Phase 4 | Complete |
 | PERS-04 | Phase 4 | Pending |
 | PERF-01 | Phase 4 | Complete |
 | PERF-02 | Phase 4 | Complete |

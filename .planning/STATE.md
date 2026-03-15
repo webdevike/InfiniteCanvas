@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-03-15T23:33:38.814Z"
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-15T23:36:06.724Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 11
-  completed_plans: 8
+  completed_plans: 9
   percent: 100
 ---
 
@@ -57,6 +57,7 @@ Progress: [██████████] 100%
 | Phase 03-stroke-rendering-tools P02 | 3min | 2 tasks | 7 files |
 | Phase 03-stroke-rendering-tools P03 | 2min | 3 tasks | 4 files |
 | Phase 04-persistence-performance P02 | 3min | 2 tasks | 5 files |
+| Phase 04-persistence-performance P01 | 48min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,7 @@ Recent decisions affecting current work:
 - [Phase 04-02]: StrokeLOD.simplify returns all points unchanged when epsilon=0 (guard before recursion)
 - [Phase 04-02]: TileCache order array: index 0 = MRU, last = LRU; touch() removes and re-inserts at front
 - [Phase 04-02]: LODBucket thresholds: .full >= 0.5, .medium [0.1, 0.5), .low < 0.1
+- [Phase 04-persistence-performance]: StrokeDatabase uses Swift actor for compile-time SQLite isolation; rtreeScale=1000 for rtree_i32 coordinate precision; BLOB persists only x/y/pressure (20 bytes/point)
 
 ### Pending Todos
 
@@ -106,6 +108,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T23:33:38.812Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-03-15T23:36:06.722Z
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None
