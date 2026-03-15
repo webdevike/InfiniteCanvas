@@ -116,4 +116,22 @@ final class CameraTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - CameraUniforms
+
+    func testCameraUniformsConversion() {
+        let camera = Camera(x: 123.456, y: -789.012, z: 3.5)
+        let uniforms = CameraUniforms(camera: camera)
+        XCTAssertEqual(uniforms.offset.x, Float(123.456), accuracy: 1e-3)
+        XCTAssertEqual(uniforms.offset.y, Float(-789.012), accuracy: 1e-3)
+        XCTAssertEqual(uniforms.zoom, Float(3.5), accuracy: 1e-6)
+    }
+
+    func testCameraUniformsMemoryLayout() {
+        // SIMD2<Float> (8 bytes) + Float (4 bytes) = 12 bytes
+        // Padded to 16 bytes due to SIMD alignment
+        let size = MemoryLayout<CameraUniforms>.stride
+        XCTAssertEqual(size, 16,
+                       "CameraUniforms stride should be 16 bytes for GPU upload")
+    }
 }
