@@ -18,6 +18,9 @@
 		A10000010000000000000007 /* CanvasMetalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000007 /* CanvasMetalView.swift */; };
 		A10000010000000000000008 /* FullscreenHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* FullscreenHostingController.swift */; };
 		A10000010000000000000012 /* FullscreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* FullscreenTests.swift */; };
+		A10000020000000000000001 /* StrokePoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000001 /* StrokePoint.swift */; };
+		A10000020000000000000002 /* InputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000002 /* InputHandler.swift */; };
+		A10000020000000000000003 /* InputHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000003 /* InputHandlerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -42,6 +45,9 @@
 		A20000010000000000000008 /* FullscreenHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenHostingController.swift; sourceTree = "<group>"; };
 		A20000010000000000000011 /* RendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RendererTests.swift; sourceTree = "<group>"; };
 		A20000010000000000000012 /* FullscreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenTests.swift; sourceTree = "<group>"; };
+		A20000020000000000000001 /* StrokePoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokePoint.swift; sourceTree = "<group>"; };
+		A20000020000000000000002 /* InputHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputHandler.swift; sourceTree = "<group>"; };
+		A20000020000000000000003 /* InputHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputHandlerTests.swift; sourceTree = "<group>"; };
 		A20000010000000000000020 /* InfiniteCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InfiniteCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000010000000000000021 /* InfiniteCanvasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InfiniteCanvasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -119,6 +125,7 @@
 				A20000010000000000000010 /* CameraTests.swift */,
 				A20000010000000000000011 /* RendererTests.swift */,
 				A20000010000000000000012 /* FullscreenTests.swift */,
+				A20000020000000000000003 /* InputHandlerTests.swift */,
 			);
 			path = InfiniteCanvasTests;
 			sourceTree = "<group>";
@@ -135,6 +142,8 @@
 		A70000010000000000000008 /* Input */ = {
 			isa = PBXGroup;
 			children = (
+				A20000020000000000000001 /* StrokePoint.swift */,
+				A20000020000000000000002 /* InputHandler.swift */,
 			);
 			path = Input;
 			sourceTree = "<group>";
@@ -245,6 +254,8 @@
 				A10000010000000000000006 /* Shaders.metal in Sources */,
 				A10000010000000000000007 /* CanvasMetalView.swift in Sources */,
 				A10000010000000000000008 /* FullscreenHostingController.swift in Sources */,
+				A10000020000000000000001 /* StrokePoint.swift in Sources */,
+				A10000020000000000000002 /* InputHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -255,6 +266,7 @@
 				A10000010000000000000010 /* CameraTests.swift in Sources */,
 				A10000010000000000000011 /* RendererTests.swift in Sources */,
 				A10000010000000000000012 /* FullscreenTests.swift in Sources */,
+				A10000020000000000000003 /* InputHandlerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
