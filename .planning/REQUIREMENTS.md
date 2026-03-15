@@ -41,8 +41,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Tools
 
-- [ ] **TOOL-01**: User can switch between pen and eraser via SwiftUI toolbar
-- [ ] **TOOL-02**: Eraser strokes remove underlying content using blend mode rendering
+- [x] **TOOL-01**: User can switch between pen and eraser via SwiftUI toolbar
+- [x] **TOOL-02**: Eraser strokes remove underlying content using blend mode rendering
 - [ ] **TOOL-03**: User can undo the last stroke with two-finger tap gesture
 - [ ] **TOOL-04**: User can redo with three-finger tap gesture
 
@@ -133,8 +133,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STRK-02 | Phase 3 | Complete |
 | STRK-03 | Phase 3 | Complete |
 | STRK-04 | Phase 3 | Complete |
-| TOOL-01 | Phase 3 | Pending |
-| TOOL-02 | Phase 3 | Pending |
+| TOOL-01 | Phase 3 | Complete |
+| TOOL-02 | Phase 3 | Complete |
 | PERS-01 | Phase 4 | Pending |
 | PERS-02 | Phase 4 | Pending |
 | PERS-03 | Phase 4 | Pending |

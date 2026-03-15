@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-15T22:32:33.610Z"
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-15T22:38:24.533Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 7
-  completed_plans: 5
+  completed_plans: 6
   percent: 100
 ---
 
@@ -54,6 +54,7 @@ Progress: [██████████] 100%
 | Phase 02-input-pipeline P01 | 3min | 1 tasks | 4 files |
 | Phase 02-input-pipeline P02 | 4min | 2 tasks | 3 files |
 | Phase 03-stroke-rendering-tools P01 | 7min | 2 tasks | 5 files |
+| Phase 03-stroke-rendering-tools P02 | 3min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,10 @@ Recent decisions affecting current work:
 - [Phase 03-01]: Flat triangle list (.triangle) over triangle strip — avoids multi-draw-call complexity for caps; Phase 4 optimizes
 - [Phase 03-01]: MeshGenerator output order: caps first, strip quads second, bevel fill last — predictable index layout
 - [Phase 03-01]: CurveFitter velocity range: 50 units/sec = maxWidth, 500 units/sec = minWidth — iPad finger drawing speeds
+- [Phase 03-stroke-rendering-tools]: [Phase 03-02]: Blit fragment uses premultiplied alpha (float4(t.rgb * t.a, t.a)) to prevent erased-region ghost artifacts
+- [Phase 03-stroke-rendering-tools]: [Phase 03-02]: Eraser pipeline leaves RGB unchanged (srcRGB=.zero, dstRGB=.one) and only subtracts alpha — eraser is alpha-only
+- [Phase 03-stroke-rendering-tools]: [Phase 03-02]: OffscreenTexture.storageMode = .private (GPU-only) for fastest offscreen rendering
+- [Phase 03-stroke-rendering-tools]: [Phase 03-02]: ViewportUniforms decoupled from CameraUniformsMetal — vertex_stroke uses own viewport struct, independent of camera model
 
 ### Pending Todos
 
@@ -91,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T22:32:33.607Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-03-15T22:38:24.530Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
