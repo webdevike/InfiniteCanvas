@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Pinch gesture zooms the canvas with the pinch center held fixed on screen
   4. Canvas renders on-demand (battery preserved at idle) and fires a new frame only when camera moves
   5. Camera uses Double-precision world coordinates — no visible coordinate jitter when zoomed to extreme levels
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 01-01-PLAN.md — Xcode project, Camera model (TDD), CameraUniforms struct
@@ -78,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/2 | Complete | 2026-03-15 |
+| 1. Foundation | 2/2 | Complete    | 2026-03-15 |
 | 2. Input Pipeline | 0/TBD | Not started | - |
 | 3. Stroke Rendering + Tools | 0/TBD | Not started | - |
 | 4. Persistence + Performance | 0/TBD | Not started | - |
