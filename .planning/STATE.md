@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 03-03-PLAN.md
-last_updated: "2026-03-15T22:47:26.625Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-15T23:33:38.814Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 11
+  completed_plans: 8
   percent: 100
 ---
 
@@ -56,6 +56,7 @@ Progress: [██████████] 100%
 | Phase 03-stroke-rendering-tools P01 | 7min | 2 tasks | 5 files |
 | Phase 03-stroke-rendering-tools P02 | 3min | 2 tasks | 7 files |
 | Phase 03-stroke-rendering-tools P03 | 2min | 3 tasks | 4 files |
+| Phase 04-persistence-performance P02 | 3min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,10 @@ Recent decisions affecting current work:
 - [Phase 03-03]: consumeCompletedStroke() drains committedPoints atomically — prevents double-commit race
 - [Phase 03-03]: Active stroke always uses penPipelineState for preview — eraser pipeline only on offscreen commit
 - [Phase 03-03]: Lazy offscreen texture creation in draw(in:) guards against first-frame before drawableSizeWillChange
+- [Phase 04-02]: ViewportCuller sub-pixel check uses projected-area < 1.0 (width*height) — avoids false culling of thin strokes
+- [Phase 04-02]: StrokeLOD.simplify returns all points unchanged when epsilon=0 (guard before recursion)
+- [Phase 04-02]: TileCache order array: index 0 = MRU, last = LRU; touch() removes and re-inserts at front
+- [Phase 04-02]: LODBucket thresholds: .full >= 0.5, .medium [0.1, 0.5), .low < 0.1
 
 ### Pending Todos
 
@@ -101,6 +106,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T22:43:20.901Z
-Stopped at: Completed 03-03-PLAN.md
+Last session: 2026-03-15T23:33:38.812Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None

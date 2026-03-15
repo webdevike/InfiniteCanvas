@@ -48,10 +48,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Performance
 
-- [ ] **PERF-01**: Spatial index (R-tree) enables viewport culling — only visible strokes are processed
-- [ ] **PERF-02**: Strokes whose screen-projected bounding box < 1px are culled
-- [ ] **PERF-03**: Level-of-detail simplification renders simplified strokes at low zoom levels
-- [ ] **PERF-04**: Tile-based memory management with LRU cache keeps memory bounded
+- [x] **PERF-01**: Spatial index (R-tree) enables viewport culling — only visible strokes are processed
+- [x] **PERF-02**: Strokes whose screen-projected bounding box < 1px are culled
+- [x] **PERF-03**: Level-of-detail simplification renders simplified strokes at low zoom levels
+- [x] **PERF-04**: Tile-based memory management with LRU cache keeps memory bounded
 
 ### Persistence
 
@@ -139,10 +139,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PERS-02 | Phase 4 | Pending |
 | PERS-03 | Phase 4 | Pending |
 | PERS-04 | Phase 4 | Pending |
-| PERF-01 | Phase 4 | Pending |
-| PERF-02 | Phase 4 | Pending |
-| PERF-03 | Phase 4 | Pending |
-| PERF-04 | Phase 4 | Pending |
+| PERF-01 | Phase 4 | Complete |
+| PERF-02 | Phase 4 | Complete |
+| PERF-03 | Phase 4 | Complete |
+| PERF-04 | Phase 4 | Complete |
 | TOOL-03 | Phase 4 | Pending |
 | TOOL-04 | Phase 4 | Pending |
 | UX-02 | Phase 4 | Pending |
