@@ -24,13 +24,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Input
 
-- [ ] **INPT-01**: Single-finger touch captures drawing input as stroke points in canvas coordinates
-- [ ] **INPT-02**: Two-finger touch triggers pan/zoom navigation (not drawing)
-- [ ] **INPT-03**: Touch disambiguation locks at touchesBegan — 1 finger=draw, 2 fingers=navigate
-- [ ] **INPT-04**: Apple Pencil input bypasses disambiguation delay and draws immediately
-- [ ] **INPT-05**: Coalesced touches are processed for Apple Pencil 240Hz fidelity
-- [ ] **INPT-06**: Predicted touches render speculatively for low-latency ink feel
-- [ ] **INPT-07**: Predicted vertices are flushed before next real touch data arrives
+- [x] **INPT-01**: Single-finger touch captures drawing input as stroke points in canvas coordinates
+- [x] **INPT-02**: Two-finger touch triggers pan/zoom navigation (not drawing)
+- [x] **INPT-03**: Touch disambiguation locks at touchesBegan — 1 finger=draw, 2 fingers=navigate
+- [x] **INPT-04**: Apple Pencil input bypasses disambiguation delay and draws immediately
+- [x] **INPT-05**: Coalesced touches are processed for Apple Pencil 240Hz fidelity
+- [x] **INPT-06**: Predicted touches render speculatively for low-latency ink feel
+- [x] **INPT-07**: Predicted vertices are flushed before next real touch data arrives
 
 ### Strokes
 
@@ -119,13 +119,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CAM-03 | Phase 1 | Complete |
 | CAM-04 | Phase 1 | Complete |
 | UX-01 | Phase 1 | Complete |
-| INPT-01 | Phase 2 | Pending |
-| INPT-02 | Phase 2 | Pending |
-| INPT-03 | Phase 2 | Pending |
-| INPT-04 | Phase 2 | Pending |
-| INPT-05 | Phase 2 | Pending |
-| INPT-06 | Phase 2 | Pending |
-| INPT-07 | Phase 2 | Pending |
+| INPT-01 | Phase 2 | Complete |
+| INPT-02 | Phase 2 | Complete |
+| INPT-03 | Phase 2 | Complete |
+| INPT-04 | Phase 2 | Complete |
+| INPT-05 | Phase 2 | Complete |
+| INPT-06 | Phase 2 | Complete |
+| INPT-07 | Phase 2 | Complete |
 | RNDR-02 | Phase 3 | Pending |
 | RNDR-03 | Phase 3 | Pending |
 | RNDR-05 | Phase 3 | Pending |

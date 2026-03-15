@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-15T21:28:55.223Z"
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-15T21:45:15.792Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 4
+  completed_plans: 3
   percent: 100
 ---
 
@@ -51,6 +51,7 @@ Progress: [██████████] 100%
 
 *Updated after each plan completion*
 | Phase 01-02 P02 | 3min | 3 tasks | 9 files |
+| Phase 02-input-pipeline P01 | 3min | 1 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,9 @@ Recent decisions affecting current work:
 - [Phase 01-02]: Coordinator owns Camera directly -- not via SwiftUI @Binding for hot gesture path
 - [Phase 01-02]: FullscreenContainer UIViewControllerRepresentable wraps content in FullscreenHostingController for status bar/home indicator control
 - [Phase 01-02]: Gestures use incremental deltas and simultaneous recognition for smooth pan+pinch
+- [Phase 02]: RawTouchSample as UIKit boundary — InputHandler has zero UIKit imports for full testability
+- [Phase 02]: InputHandler gesture type locked at touchesBegan; second finger mid-stroke cancels and clears committed points
+- [Phase 02]: predictedPoints replaced via assignment (not append) each frame — guaranteed replacement semantics
 
 ### Pending Todos
 
@@ -80,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T21:28:55.221Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-input-pipeline/02-CONTEXT.md
+Last session: 2026-03-15T21:45:15.790Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None

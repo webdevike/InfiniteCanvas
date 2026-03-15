@@ -45,7 +45,7 @@ Plans:
   3. First-touch lock is instant — once a gesture type is determined at touchesBegan, it cannot change mid-gesture
   4. Apple Pencil draws immediately without any disambiguation delay
   5. Predicted touch points are held in a separate buffer and fully replaced (not appended) on each frame
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 02-01-PLAN.md — TDD StrokePoint model + InputHandler disambiguation/buffer logic
@@ -83,6 +83,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete    | 2026-03-15 |
-| 2. Input Pipeline | 0/2 | Not started | - |
+| 2. Input Pipeline | 1/2 | In Progress|  |
 | 3. Stroke Rendering + Tools | 0/TBD | Not started | - |
 | 4. Persistence + Performance | 0/TBD | Not started | - |
