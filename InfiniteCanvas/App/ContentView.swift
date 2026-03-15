@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Placeholder content view. Replaced in Plan 02 with CanvasMetalView.
+/// Root content view hosting the Metal canvas.
+/// The canvas fills the entire screen with no safe area insets.
 struct ContentView: View {
     var body: some View {
-        Text("InfiniteCanvas")
-            .font(.largeTitle)
+        CanvasMetalView()
+            .ignoresSafeArea()
     }
 }

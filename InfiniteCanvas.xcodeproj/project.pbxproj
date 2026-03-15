@@ -15,6 +15,9 @@
 		A10000010000000000000005 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000005 /* Renderer.swift */; };
 		A10000010000000000000006 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000006 /* Shaders.metal */; };
 		A10000010000000000000011 /* RendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000011 /* RendererTests.swift */; };
+		A10000010000000000000007 /* CanvasMetalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000007 /* CanvasMetalView.swift */; };
+		A10000010000000000000008 /* FullscreenHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* FullscreenHostingController.swift */; };
+		A10000010000000000000012 /* FullscreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* FullscreenTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,7 +38,10 @@
 		A20000010000000000000005 /* Renderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
 		A20000010000000000000006 /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
 		A20000010000000000000010 /* CameraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraTests.swift; sourceTree = "<group>"; };
+		A20000010000000000000007 /* CanvasMetalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasMetalView.swift; sourceTree = "<group>"; };
+		A20000010000000000000008 /* FullscreenHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenHostingController.swift; sourceTree = "<group>"; };
 		A20000010000000000000011 /* RendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RendererTests.swift; sourceTree = "<group>"; };
+		A20000010000000000000012 /* FullscreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenTests.swift; sourceTree = "<group>"; };
 		A20000010000000000000020 /* InfiniteCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InfiniteCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000010000000000000021 /* InfiniteCanvasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InfiniteCanvasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -83,6 +89,7 @@
 			children = (
 				A20000010000000000000001 /* InfiniteCanvasApp.swift */,
 				A20000010000000000000002 /* ContentView.swift */,
+				A20000010000000000000008 /* FullscreenHostingController.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -101,6 +108,7 @@
 				A20000010000000000000004 /* CameraUniforms.swift */,
 				A20000010000000000000005 /* Renderer.swift */,
 				A20000010000000000000006 /* Shaders.metal */,
+				A20000010000000000000007 /* CanvasMetalView.swift */,
 			);
 			path = Rendering;
 			sourceTree = "<group>";
@@ -110,6 +118,7 @@
 			children = (
 				A20000010000000000000010 /* CameraTests.swift */,
 				A20000010000000000000011 /* RendererTests.swift */,
+				A20000010000000000000012 /* FullscreenTests.swift */,
 			);
 			path = InfiniteCanvasTests;
 			sourceTree = "<group>";
@@ -234,6 +243,8 @@
 				A10000010000000000000004 /* CameraUniforms.swift in Sources */,
 				A10000010000000000000005 /* Renderer.swift in Sources */,
 				A10000010000000000000006 /* Shaders.metal in Sources */,
+				A10000010000000000000007 /* CanvasMetalView.swift in Sources */,
+				A10000010000000000000008 /* FullscreenHostingController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -243,6 +254,7 @@
 			files = (
 				A10000010000000000000010 /* CameraTests.swift in Sources */,
 				A10000010000000000000011 /* RendererTests.swift in Sources */,
+				A10000010000000000000012 /* FullscreenTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
