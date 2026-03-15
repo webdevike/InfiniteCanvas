@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-15T21:45:15.792Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-15T21:48:36.697Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
   percent: 100
 ---
 
@@ -52,6 +52,7 @@ Progress: [██████████] 100%
 *Updated after each plan completion*
 | Phase 01-02 P02 | 3min | 3 tasks | 9 files |
 | Phase 02-input-pipeline P01 | 3min | 1 tasks | 4 files |
+| Phase 02-input-pipeline P02 | 4min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,8 @@ Recent decisions affecting current work:
 - [Phase 02]: RawTouchSample as UIKit boundary — InputHandler has zero UIKit imports for full testability
 - [Phase 02]: InputHandler gesture type locked at touchesBegan; second finger mid-stroke cancels and clears committed points
 - [Phase 02]: predictedPoints replaced via assignment (not append) each frame — guaranteed replacement semantics
+- [Phase 02]: CanvasTouchView uses preciseLocation for Pencil and location for finger — sub-pixel Apple Pencil accuracy without affecting finger behavior
+- [Phase 02]: InputHandler.camera synced after every pan/pinch delta — ensures screen-to-canvas conversion stays accurate during active navigation
 
 ### Pending Todos
 
@@ -84,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T21:45:15.790Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-03-15T21:48:36.693Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
