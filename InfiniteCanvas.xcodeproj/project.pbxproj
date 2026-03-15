@@ -12,6 +12,9 @@
 		A10000010000000000000003 /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000003 /* Camera.swift */; };
 		A10000010000000000000004 /* CameraUniforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000004 /* CameraUniforms.swift */; };
 		A10000010000000000000010 /* CameraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000010 /* CameraTests.swift */; };
+		A10000010000000000000005 /* Renderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000005 /* Renderer.swift */; };
+		A10000010000000000000006 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000006 /* Shaders.metal */; };
+		A10000010000000000000011 /* RendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000011 /* RendererTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,7 +32,10 @@
 		A20000010000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A20000010000000000000003 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
 		A20000010000000000000004 /* CameraUniforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraUniforms.swift; sourceTree = "<group>"; };
+		A20000010000000000000005 /* Renderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Renderer.swift; sourceTree = "<group>"; };
+		A20000010000000000000006 /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Shaders.metal; sourceTree = "<group>"; };
 		A20000010000000000000010 /* CameraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraTests.swift; sourceTree = "<group>"; };
+		A20000010000000000000011 /* RendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RendererTests.swift; sourceTree = "<group>"; };
 		A20000010000000000000020 /* InfiniteCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InfiniteCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000010000000000000021 /* InfiniteCanvasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InfiniteCanvasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -93,6 +99,8 @@
 			isa = PBXGroup;
 			children = (
 				A20000010000000000000004 /* CameraUniforms.swift */,
+				A20000010000000000000005 /* Renderer.swift */,
+				A20000010000000000000006 /* Shaders.metal */,
 			);
 			path = Rendering;
 			sourceTree = "<group>";
@@ -101,6 +109,7 @@
 			isa = PBXGroup;
 			children = (
 				A20000010000000000000010 /* CameraTests.swift */,
+				A20000010000000000000011 /* RendererTests.swift */,
 			);
 			path = InfiniteCanvasTests;
 			sourceTree = "<group>";
@@ -223,6 +232,8 @@
 				A10000010000000000000002 /* ContentView.swift in Sources */,
 				A10000010000000000000003 /* Camera.swift in Sources */,
 				A10000010000000000000004 /* CameraUniforms.swift in Sources */,
+				A10000010000000000000005 /* Renderer.swift in Sources */,
+				A10000010000000000000006 /* Shaders.metal in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -231,6 +242,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000010000000000000010 /* CameraTests.swift in Sources */,
+				A10000010000000000000011 /* RendererTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
