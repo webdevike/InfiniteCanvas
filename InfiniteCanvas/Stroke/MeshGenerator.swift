@@ -12,13 +12,26 @@ import Foundation
 ///   1. Start cap fan triangles (10 segments × 3 vertices = 30)
 ///   2. End cap fan triangles   (10 segments × 3 vertices = 30)
 ///   3. Strip quads             ((N-1) quads × 6 vertices each)
-///   4. Bevel triangles         (1 triangle × 3 vertices, only when miter limit exceeded)
+///   4. Bevel triangles         (2 triangles × 3 vertices per bevel join)
 ///
 /// `MeshGenerator` has no Metal imports — it is fully testable without a GPU.
 enum MeshGenerator {
 
     private static let miterLimit: Float = 4.0
     private static let fanCount: Int = 10
+
+    /// Per-point join offsets computed during mesh generation.
+    private struct PointOffsets {
+        /// Primary left/right vertices for this point (miter or outgoing bevel normal).
+        var left: SIMD2<Float>
+        var right: SIMD2<Float>
+        /// Incoming bevel pair: vertices using the previous segment's normal.
+        /// Non-nil only when a bevel fallback is active at this interior join.
+        var bevelPrev: (SIMD2<Float>, SIMD2<Float>)?
+        /// Outgoing bevel pair: vertices using the current segment's normal.
+        /// Non-nil only when a bevel fallback is active at this interior join.
+        var bevelCurr: (SIMD2<Float>, SIMD2<Float>)?
+    }
 
     /// Builds a triangle mesh from a smoothed curve.
     ///
@@ -54,136 +67,73 @@ enum MeshGenerator {
             return SIMD2<Double>(-d.y / len, d.x / len)
         }
 
-        // MARK: - Round Cap Geometry
-
-        /// Appends a semicircular fan cap at `center` using `fanCount` triangles.
-        /// The cap sweeps a half-circle on the side determined by `flip`.
-        ///
-        /// - Parameters:
-        ///   - center: Center point of the cap in canvas space.
-        ///   - normal: Perpendicular normal at the endpoint.
-        ///   - halfWidth: Radius of the cap.
-        ///   - flip: false = start cap (forward half-circle), true = end cap (backward).
-        func appendRoundCap(
-            center: SIMD2<Double>,
-            normal: SIMD2<Double>,
-            halfWidth: Float,
-            flip: Bool
-        ) {
-            let startAngle: Double = flip ? .pi : 0
-            let sweepDir: Double = flip ? -1.0 : 1.0
-            let centerGPU = toGPU(center)
-            let hw = halfWidth
-
-            // Rotate the cap so angle 0 aligns with the stroke normal direction.
-            // The normal gives us the "up" direction; we need the angle offset.
-            let normalAngle = atan2(normal.y, normal.x)
-
-            for i in 0..<fanCount {
-                let a0 = startAngle + sweepDir * .pi * Double(i)     / Double(fanCount) + normalAngle
-                let a1 = startAngle + sweepDir * .pi * Double(i + 1) / Double(fanCount) + normalAngle
-                let v0 = SIMD2<Float>(Float(cos(a0)) * hw, Float(sin(a0)) * hw)
-                let v1 = SIMD2<Float>(Float(cos(a1)) * hw, Float(sin(a1)) * hw)
-                vertices.append(StrokeVertex(position: centerGPU,      color: color))
-                vertices.append(StrokeVertex(position: centerGPU + v0, color: color))
-                vertices.append(StrokeVertex(position: centerGPU + v1, color: color))
-            }
-        }
-
-        // MARK: - Miter Helper
-
-        /// Computes the miter direction and extension length at an interior join.
-        ///
-        /// - Parameters:
-        ///   - prevN: Perpendicular normal of the incoming segment.
-        ///   - currN: Perpendicular normal of the outgoing segment.
-        ///   - halfWidth: Half stroke width at this point.
-        /// - Returns: Tuple of (miterVec, miterExtension) where `miterVec` is the
-        ///   normalized miter direction and `miterExtension` is the offset length.
-        ///   Returns nil if the denominator is degenerate (collinear normals, zero-length).
-        func computeMiter(prevN: SIMD2<Double>, currN: SIMD2<Double>, halfWidth: Float)
-            -> (dir: SIMD2<Double>, ext: Float)?
-        {
-            let miterDir = prevN + currN
-            let miterLenSq = miterDir.x * miterDir.x + miterDir.y * miterDir.y
-            guard miterLenSq > 1e-12 else { return nil }
-            // miterExtension = halfWidth / sin(halfAngle) = 2 * halfWidth / |miterDir|^2 (unnormalized form)
-            let miterExt = 2.0 * Double(halfWidth) / miterLenSq
-            return (miterDir / sqrt(miterLenSq), Float(miterExt))
-        }
-
         // MARK: - Build per-point strip offsets
 
-        // For each point, compute the left (+) and right (-) offset vertices.
-        // At interior joins, choose miter or bevel.
-        // We store per-point offsets as (left, right) pairs, plus bevel flags.
-
-        struct PointOffsets {
-            var left: SIMD2<Float>
-            var right: SIMD2<Float>
-            /// Only non-nil when a bevel is needed: (prevLeft, prevRight) using incoming normal,
-            /// followed by (currLeft, currRight) using outgoing normal.
-            var bevelPrev: (SIMD2<Float>, SIMD2<Float>)?
-            var bevelCurr: (SIMD2<Float>, SIMD2<Float>)?
-        }
+        // For each point, compute left (+) and right (-) offset vertices.
+        // At interior joins, choose miter or bevel based on miter limit.
 
         var offsets: [PointOffsets] = []
+        offsets.reserveCapacity(points.count)
 
         for i in 0..<points.count {
-            let p = points[i]
             let hw = widths[i] * 0.5
-            let gpu = toGPU(p)
+            let gpu = toGPU(points[i])
 
-            // Compute the current segment's normal
+            // Current segment's normal (from this point toward the next, or from prev at last point)
             let currN: SIMD2<Double>
             if i < points.count - 1 {
                 currN = perp(points[i + 1] - points[i])
             } else {
-                // Last point: use previous segment direction
                 currN = perp(points[i] - points[i - 1])
             }
 
             if i == 0 || i == points.count - 1 {
-                // Endpoints: simple perpendicular offsets
+                // Endpoints: simple perpendicular offsets, no join geometry
                 let nF = SIMD2<Float>(Float(currN.x) * hw, Float(currN.y) * hw)
                 offsets.append(PointOffsets(
-                    left:  gpu + nF,
-                    right: gpu - nF,
+                    left:     gpu + nF,
+                    right:    gpu - nF,
                     bevelPrev: nil,
                     bevelCurr: nil
                 ))
             } else {
-                // Interior join
+                // Interior join: compute miter between previous and current segment normals
                 let prevN = perp(points[i] - points[i - 1])
+                let miterDir = prevN + currN
+                let miterLenSq = miterDir.x * miterDir.x + miterDir.y * miterDir.y
 
-                if let (miterNorm, miterExt) = computeMiter(prevN: prevN, currN: currN, halfWidth: hw) {
+                if miterLenSq > 1e-12 {
+                    // miterExt = halfWidth / sin(halfAngle) = 2*halfWidth / |miterDir|²  (unnormalized)
+                    let miterExt = Float(2.0 * Double(hw) / miterLenSq)
+
                     if miterExt > miterLimit * hw {
-                        // Bevel fallback
+                        // Bevel fallback: two pairs of offset vertices at this join
                         let prevNF = SIMD2<Float>(Float(prevN.x) * hw, Float(prevN.y) * hw)
                         let currNF = SIMD2<Float>(Float(currN.x) * hw, Float(currN.y) * hw)
-                        // Primary left/right use incoming normal (for the incoming segment's end)
                         offsets.append(PointOffsets(
-                            left:  gpu + currNF,
-                            right: gpu - currNF,
+                            left:      gpu + currNF,
+                            right:     gpu - currNF,
                             bevelPrev: (gpu + prevNF, gpu - prevNF),
                             bevelCurr: (gpu + currNF, gpu - currNF)
                         ))
                     } else {
-                        // Miter join
-                        let miterVecF = SIMD2<Float>(Float(miterNorm.x) * miterExt, Float(miterNorm.y) * miterExt)
+                        // Miter join: single pair of miter-offset vertices
+                        let miterScale = miterExt / Float(sqrt(miterLenSq))
+                        let miterVecF = SIMD2<Float>(Float(miterDir.x) * miterScale,
+                                                    Float(miterDir.y) * miterScale)
                         offsets.append(PointOffsets(
-                            left:  gpu + miterVecF,
-                            right: gpu - miterVecF,
+                            left:      gpu + miterVecF,
+                            right:     gpu - miterVecF,
                             bevelPrev: nil,
                             bevelCurr: nil
                         ))
                     }
                 } else {
-                    // Degenerate: fallback to endpoint-style perpendicular
+                    // Degenerate (antiparallel normals, collinear): perpendicular fallback
                     let nF = SIMD2<Float>(Float(currN.x) * hw, Float(currN.y) * hw)
                     offsets.append(PointOffsets(
-                        left:  gpu + nF,
-                        right: gpu - nF,
+                        left:      gpu + nF,
+                        right:     gpu - nF,
                         bevelPrev: nil,
                         bevelCurr: nil
                     ))
@@ -191,93 +141,105 @@ enum MeshGenerator {
             }
         }
 
-        // MARK: - Start cap
+        // MARK: - Round Caps
 
+        // Start cap: sweeps the half-circle at the stroke start
         let startN = perp(points[1] - points[0])
-        appendRoundCap(center: points[0], normal: startN, halfWidth: widths[0] * 0.5, flip: false)
+        let startNAngle = atan2(startN.y, startN.x)
+        let startCenter = toGPU(points[0])
+        let startHW = widths[0] * 0.5
+        for i in 0..<fanCount {
+            let a0 = Double(i)     / Double(fanCount) * .pi + startNAngle
+            let a1 = Double(i + 1) / Double(fanCount) * .pi + startNAngle
+            let v0 = SIMD2<Float>(Float(cos(a0)) * startHW, Float(sin(a0)) * startHW)
+            let v1 = SIMD2<Float>(Float(cos(a1)) * startHW, Float(sin(a1)) * startHW)
+            vertices.append(StrokeVertex(position: startCenter,      color: color))
+            vertices.append(StrokeVertex(position: startCenter + v0, color: color))
+            vertices.append(StrokeVertex(position: startCenter + v1, color: color))
+        }
 
-        // MARK: - End cap
+        // End cap: sweeps the half-circle at the stroke end (flipped direction)
+        let n = points.count
+        let endN = perp(points[n - 1] - points[n - 2])
+        let endNAngle = atan2(endN.y, endN.x)
+        let endCenter = toGPU(points[n - 1])
+        let endHW = widths[n - 1] * 0.5
+        for i in 0..<fanCount {
+            let a0 = .pi - Double(i)     / Double(fanCount) * .pi + endNAngle
+            let a1 = .pi - Double(i + 1) / Double(fanCount) * .pi + endNAngle
+            let v0 = SIMD2<Float>(Float(cos(a0)) * endHW, Float(sin(a0)) * endHW)
+            let v1 = SIMD2<Float>(Float(cos(a1)) * endHW, Float(sin(a1)) * endHW)
+            vertices.append(StrokeVertex(position: endCenter,      color: color))
+            vertices.append(StrokeVertex(position: endCenter + v0, color: color))
+            vertices.append(StrokeVertex(position: endCenter + v1, color: color))
+        }
 
-        let endN = perp(points[points.count - 1] - points[points.count - 2])
-        appendRoundCap(
-            center: points[points.count - 1],
-            normal: endN,
-            halfWidth: widths[points.count - 1] * 0.5,
-            flip: true
-        )
+        // MARK: - Strip Quads
 
-        // MARK: - Strip quads
-
+        // For each segment between consecutive points, emit 2 triangles (6 vertices).
         for i in 0..<(points.count - 1) {
-            // Left/right vertices at the start of this segment
+            // Determine left/right at start of this segment
             let startLeft:  SIMD2<Float>
             let startRight: SIMD2<Float>
 
             if i == 0 {
-                // First segment: use endpoint offsets directly
-                startLeft  = offsets[i].left
-                startRight = offsets[i].right
-            } else if let bevelCurr = offsets[i].bevelCurr {
-                // Start of this segment uses the outgoing bevel normal
-                startLeft  = bevelCurr.0
-                startRight = bevelCurr.1
+                startLeft  = offsets[0].left
+                startRight = offsets[0].right
+            } else if let bc = offsets[i].bevelCurr {
+                // Interior start of segment uses outgoing bevel normal
+                startLeft  = bc.0
+                startRight = bc.1
             } else {
                 startLeft  = offsets[i].left
                 startRight = offsets[i].right
             }
 
-            // Left/right vertices at the end of this segment
+            // Determine left/right at end of this segment
             let endLeft:  SIMD2<Float>
             let endRight: SIMD2<Float>
 
             if i == points.count - 2 {
-                // Last segment: use endpoint offsets directly
                 endLeft  = offsets[i + 1].left
                 endRight = offsets[i + 1].right
-            } else if let bevelPrev = offsets[i + 1].bevelPrev {
-                // End of this segment uses the incoming bevel normal
-                endLeft  = bevelPrev.0
-                endRight = bevelPrev.1
+            } else if let bp = offsets[i + 1].bevelPrev {
+                // Interior end of segment uses incoming bevel normal
+                endLeft  = bp.0
+                endRight = bp.1
             } else {
                 endLeft  = offsets[i + 1].left
                 endRight = offsets[i + 1].right
             }
 
-            // Emit 2 triangles (1 quad = 6 vertices) for this segment
-            // Triangle 1: startLeft, startRight, endLeft
-            // Triangle 2: startRight, endRight, endLeft
+            // Triangle 1: top-left, top-right, bottom-left
             vertices.append(StrokeVertex(position: startLeft,  color: color))
             vertices.append(StrokeVertex(position: startRight, color: color))
             vertices.append(StrokeVertex(position: endLeft,    color: color))
 
+            // Triangle 2: top-right, bottom-right, bottom-left
             vertices.append(StrokeVertex(position: startRight, color: color))
             vertices.append(StrokeVertex(position: endRight,   color: color))
             vertices.append(StrokeVertex(position: endLeft,    color: color))
         }
 
-        // MARK: - Bevel fill triangles
+        // MARK: - Bevel Fill Triangles
 
-        // At each bevel join, emit 1 extra triangle to fill the bevel gap
+        // For each bevel join, fill the gap between the incoming and outgoing normals
+        // with 2 triangles (6 vertices): one for each side of the stroke.
         for i in 1..<(points.count - 1) {
             guard let bevelPrev = offsets[i].bevelPrev,
                   let bevelCurr = offsets[i].bevelCurr else { continue }
 
             let center = toGPU(points[i])
 
-            // The bevel gap is on the outer side (the side where the normals diverge).
-            // For CCW winding: use center, incoming outer, outgoing outer.
-            // Incoming outer = bevelPrev left (or right — depends on turn direction).
-            // We emit both possibilities by checking which side has the gap.
-            // For simplicity: emit a triangle connecting center, incomingLeft, outgoingLeft
-            // and center, incomingRight, outgoingRight. Only one will fill the actual gap;
-            // the other will be degenerate or invisible. Emit both for correctness.
-            vertices.append(StrokeVertex(position: center,        color: color))
-            vertices.append(StrokeVertex(position: bevelPrev.0,   color: color))
-            vertices.append(StrokeVertex(position: bevelCurr.0,   color: color))
+            // Fill triangle on the left side: center, incoming-left, outgoing-left
+            vertices.append(StrokeVertex(position: center,       color: color))
+            vertices.append(StrokeVertex(position: bevelPrev.0,  color: color))
+            vertices.append(StrokeVertex(position: bevelCurr.0,  color: color))
 
-            vertices.append(StrokeVertex(position: center,        color: color))
-            vertices.append(StrokeVertex(position: bevelPrev.1,   color: color))
-            vertices.append(StrokeVertex(position: bevelCurr.1,   color: color))
+            // Fill triangle on the right side: center, incoming-right, outgoing-right
+            vertices.append(StrokeVertex(position: center,       color: color))
+            vertices.append(StrokeVertex(position: bevelPrev.1,  color: color))
+            vertices.append(StrokeVertex(position: bevelCurr.1,  color: color))
         }
 
         return vertices
