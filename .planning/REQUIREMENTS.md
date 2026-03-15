@@ -9,16 +9,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Rendering
 
-- [ ] **RNDR-01**: App launches with a Metal-backed full-screen canvas at 60fps+ on iPad
+- [x] **RNDR-01**: App launches with a Metal-backed full-screen canvas at 60fps+ on iPad
 - [ ] **RNDR-02**: Completed strokes render to an offscreen accumulation texture (two-pass rendering)
 - [ ] **RNDR-03**: Only the active in-progress stroke re-renders each frame
-- [ ] **RNDR-04**: MTKView uses on-demand rendering (isPaused=true) to preserve battery
+- [x] **RNDR-04**: MTKView uses on-demand rendering (isPaused=true) to preserve battery
 - [ ] **RNDR-05**: Strokes render as variable-width triangle strip meshes on GPU
 
 ### Camera
 
-- [ ] **CAM-01**: User can pan the canvas infinitely with two-finger drag
-- [ ] **CAM-02**: User can zoom in/out infinitely with pinch gesture (keeping pinch center fixed)
+- [x] **CAM-01**: User can pan the canvas infinitely with two-finger drag
+- [x] **CAM-02**: User can zoom in/out infinitely with pinch gesture (keeping pinch center fixed)
 - [x] **CAM-03**: Camera uses Double-precision world coordinates to prevent jitter at extreme zoom
 - [x] **CAM-04**: Camera transforms apply as GPU uniform with camera-relative Float coordinates
 
@@ -62,7 +62,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### UX
 
-- [ ] **UX-01**: App runs fullscreen with hidden status bar and auto-hidden home indicator
+- [x] **UX-01**: App runs fullscreen with hidden status bar and auto-hidden home indicator
 - [ ] **UX-02**: Drawing preserved across app launches (kill and relaunch restores canvas)
 
 ## v2 Requirements
@@ -112,13 +112,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| RNDR-01 | Phase 1 | Pending |
-| RNDR-04 | Phase 1 | Pending |
-| CAM-01 | Phase 1 | Pending |
-| CAM-02 | Phase 1 | Pending |
+| RNDR-01 | Phase 1 | Complete |
+| RNDR-04 | Phase 1 | Complete |
+| CAM-01 | Phase 1 | Complete |
+| CAM-02 | Phase 1 | Complete |
 | CAM-03 | Phase 1 | Complete |
 | CAM-04 | Phase 1 | Complete |
-| UX-01 | Phase 1 | Pending |
+| UX-01 | Phase 1 | Complete |
 | INPT-01 | Phase 2 | Pending |
 | INPT-02 | Phase 2 | Pending |
 | INPT-03 | Phase 2 | Pending |

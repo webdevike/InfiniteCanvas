@@ -12,7 +12,7 @@ Four phases build the app from the ground up along the dependency graph that Met
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Camera system, Metal scaffold, on-demand rendering, and Double/Float coordinate boundary established
+- [x] **Phase 1: Foundation** - Camera system, Metal scaffold, on-demand rendering, and Double/Float coordinate boundary established
 - [ ] **Phase 2: Input Pipeline** - Touch disambiguation, coalesced/predicted Apple Pencil input, and full gesture handling
 - [ ] **Phase 3: Stroke Rendering + Tools** - Two-pass Metal rendering, Catmull-Rom stroke pipeline, eraser blend mode, and SwiftUI toolbar
 - [ ] **Phase 4: Persistence + Performance** - SQLite R-tree persistence, viewport culling, LOD, LRU cache, and undo/redo
@@ -78,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/2 | Executing | - |
+| 1. Foundation | 2/2 | Complete | 2026-03-15 |
 | 2. Input Pipeline | 0/TBD | Not started | - |
 | 3. Stroke Rendering + Tools | 0/TBD | Not started | - |
 | 4. Persistence + Performance | 0/TBD | Not started | - |
