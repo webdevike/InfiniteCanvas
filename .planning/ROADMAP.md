@@ -78,16 +78,22 @@ Plans:
   3. Drawing and panning remains smooth (60fps+) on a canvas with 1,000+ strokes
   4. Only strokes visible in the current viewport are rendered — strokes outside the viewport are culled
   5. At low zoom levels, stroke geometry is simplified — detail is restored when zooming in
-**Plans**: TBD
+**Plans:** 4 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — TDD SQLite persistence layer: StrokeDatabase actor, StrokeRecord, BLOB encoding, R-tree queries
+- [ ] 04-02-PLAN.md — TDD performance utilities: ViewportCuller, StrokeLOD (RDP), TileCache (LRU)
+- [ ] 04-03-PLAN.md — Undo/redo stack + gesture wiring, Coordinator persistence integration, batch commit, launch restore
+- [ ] 04-04-PLAN.md — Performance integration into rebuild path, viewport-driven loading, visual verification checkpoint
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete    | 2026-03-15 |
 | 2. Input Pipeline | 2/2 | Complete    | 2026-03-15 |
 | 3. Stroke Rendering + Tools | 3/3 | Complete   | 2026-03-15 |
-| 4. Persistence + Performance | 0/TBD | Not started | - |
+| 4. Persistence + Performance | 0/4 | Not started | - |
