@@ -123,7 +123,13 @@ struct CanvasMetalView: UIViewRepresentable {
         /// Two-array undo/redo tracker keyed by database row IDs.
         var undoRedoStack = UndoRedoStack()
 
-        /// In-memory cache of all active stroke records — used for offscreen texture rebuild.
+        /// In-memory cache of all active stroke records loaded from DB.
+        ///
+        /// Used as the source of truth for offscreen texture rebuild.
+        /// Keyed by stroke ID for O(1) lookup during undo/redo filtering.
+        var allStrokeRecords: [Int64: StrokeRecord] = [:]
+
+        /// In-memory cache of all active stroke points — used for re-meshing during undo/redo.
         ///
         /// Keyed by stroke ID, value is (points, isEraser) needed for re-meshing.
         /// On undo, data moves from here to `redoCache`. On new commit, `redoCache` is cleared.
@@ -133,6 +139,26 @@ struct CanvasMetalView: UIViewRepresentable {
         ///
         /// Cleared whenever a new stroke is committed (matches redoStack clearing behavior).
         var redoCache: [Int64: (points: [StrokePoint], isEraser: Bool)] = [:]
+
+        // MARK: - Performance: Tile Cache + Viewport Tracking
+
+        /// LRU tile cache for stroke records grouped by 2048-world-unit tiles (PERF-04).
+        var tileCache = TileCache<[StrokeRecord]>(maxTiles: 64)
+
+        /// Viewport center at the last DB query (world space x/y).
+        private var lastViewportCenter: SIMD2<Double> = .zero
+
+        /// Zoom level at the last DB query.
+        private var lastViewportZoom: Double = 1.0
+
+        /// Threshold fraction of viewport dimension for re-querying DB (25%).
+        private let viewportQueryThreshold: Double = 0.25
+
+        /// Timestamp of last viewport DB query (seconds since reference date).
+        private var lastQueryTime: TimeInterval = 0
+
+        /// Minimum interval between viewport DB queries (100 ms).
+        private let queryDebounceInterval: TimeInterval = 0.1
 
         init(toolState: ToolState) {
             self.toolState = toolState
@@ -170,14 +196,20 @@ struct CanvasMetalView: UIViewRepresentable {
                 redoCache[id] = data
             }
 
+            // Remove from allStrokeRecords
+            let removedRecord = allStrokeRecords.removeValue(forKey: id)
+            _ = removedRecord // used below for redo cache if needed
+
             // Delete from database (fire-and-forget)
             Task { [weak self] in
                 guard let db = self?.database else { return }
                 try? await db.deleteStroke(id: id)
             }
 
-            // Rebuild offscreen texture from remaining active strokes
-            rebuildOffscreenTexture()
+            // Rebuild from remaining active records in undo order
+            let activeIDs = undoRedoStack.allActiveIDs
+            let activeRecords = activeIDs.compactMap { allStrokeRecords[$0] }
+            rebuildOffscreenTexture(from: activeRecords)
         }
 
         @objc func handleRedo() {
@@ -201,7 +233,31 @@ struct CanvasMetalView: UIViewRepresentable {
                         // (redo() already pushed id onto undoStack — swap it out)
                         self.undoRedoStack.replaceID(old: id, new: newId)
                         self.strokeCache[newId] = cached
-                        self.rebuildOffscreenTexture()
+
+                        // Build a temporary StrokeRecord for the redo'd stroke
+                        // (bounding box computed from cached points)
+                        var minX = cached.points.first?.x ?? 0
+                        var maxX = cached.points.first?.x ?? 0
+                        var minY = cached.points.first?.y ?? 0
+                        var maxY = cached.points.first?.y ?? 0
+                        for p in cached.points {
+                            if p.x < minX { minX = p.x }
+                            if p.x > maxX { maxX = p.x }
+                            if p.y < minY { minY = p.y }
+                            if p.y > maxY { maxY = p.y }
+                        }
+                        let newRecord = StrokeRecord(
+                            id: newId,
+                            isEraser: cached.isEraser,
+                            pointsBlob: encodePoints(cached.points),
+                            minX: minX, maxX: maxX,
+                            minY: minY, maxY: maxY
+                        )
+                        self.allStrokeRecords[newId] = newRecord
+
+                        let activeIDs = self.undoRedoStack.allActiveIDs
+                        let activeRecords = activeIDs.compactMap { self.allStrokeRecords[$0] }
+                        self.rebuildOffscreenTexture(from: activeRecords)
                     }
                 } catch {
                     // If re-save fails, revert the undo stack entry
@@ -218,8 +274,8 @@ struct CanvasMetalView: UIViewRepresentable {
         /// Restores all persisted strokes from the database on app launch.
         ///
         /// Called once after the renderer is ready (in `makeUIView`).
-        /// Decodes each stroke's BLOB, runs the mesh pipeline, and calls
-        /// `batchCommit` to populate the offscreen texture.
+        /// Decodes each stroke's BLOB, populates in-memory caches, and calls
+        /// `rebuildOffscreenTexture` to populate the offscreen texture.
         func restoreCanvas() {
             Task { [weak self] in
                 guard let self = self, let db = self.database else { return }
@@ -229,6 +285,7 @@ struct CanvasMetalView: UIViewRepresentable {
                         // Rebuild in-memory caches
                         self.undoRedoStack = UndoRedoStack()
                         self.strokeCache.removeAll()
+                        self.allStrokeRecords.removeAll()
 
                         for record in records {
                             let rawPoints = decodePoints(record.pointsBlob)
@@ -238,9 +295,10 @@ struct CanvasMetalView: UIViewRepresentable {
                                             altitude: .pi / 2, azimuth: 0)
                             }
                             self.strokeCache[record.id] = (points: strokePoints, isEraser: record.isEraser)
+                            self.allStrokeRecords[record.id] = record
                             self.undoRedoStack.commitStroke(id: record.id)
                         }
-                        self.rebuildOffscreenTexture()
+                        self.rebuildOffscreenTexture(from: records)
                     }
                 } catch {
                     // Non-fatal: canvas starts empty if DB load fails
@@ -250,27 +308,80 @@ struct CanvasMetalView: UIViewRepresentable {
 
         // MARK: - Offscreen Texture Rebuild
 
-        /// Rebuilds the offscreen texture from all currently active stroke IDs.
+        /// Rebuilds the offscreen texture from the given stroke records with culling and LOD.
         ///
-        /// Called after undo, redo, or restore. Clears the texture then batch-draws
-        /// all strokes in order (oldest first, matching undoStack order).
-        private func rebuildOffscreenTexture() {
-            let activeIDs = undoRedoStack.allActiveIDs
+        /// Applies two performance layers:
+        /// 1. `ViewportCuller.isVisible` — skips strokes whose AABBs are outside the viewport.
+        /// 2. `StrokeLOD.simplify` — reduces point counts at low zoom levels.
+        /// 3. `TileCache` — groups visible strokes by 2048-unit tile for fast re-use (PERF-04).
+        ///
+        /// Called after undo, redo, restore, or viewport-driven incremental load.
+        /// Does NOT block the draw thread — all callers are on MainActor.
+        func rebuildOffscreenTexture(from records: [StrokeRecord]) {
+            let vpSize = viewportSize()
+            let zoom = camera.z
+            let lodBucket = StrokeLOD.bucket(zoom: zoom)
+            let epsilon = StrokeLOD.epsilon(for: lodBucket, zoom: zoom)
+
+            // Group visible records by tile (PERF-04)
+            var tileGroups: [TileID: [StrokeRecord]] = [:]
+            var visibleRecords: [StrokeRecord] = []
+
+            for record in records {
+                // Viewport culling (PERF-01, PERF-02)
+                guard ViewportCuller.isVisible(
+                    strokeMinX: record.minX, strokeMaxX: record.maxX,
+                    strokeMinY: record.minY, strokeMaxY: record.maxY,
+                    camera: camera, viewportSize: vpSize
+                ) else { continue }
+
+                visibleRecords.append(record)
+
+                // Group by tile for cache population
+                let tileX = Int(floor(record.minX / 2048))
+                let tileY = Int(floor(record.minY / 2048))
+                let tileID = TileID(x: tileX, y: tileY)
+                tileGroups[tileID, default: []].append(record)
+            }
+
+            // Populate tile cache with visible groups (LRU eviction handles memory bounds)
+            for (tileID, group) in tileGroups {
+                tileCache.set(tileID, value: group)
+            }
+
+            // Build meshes from visible records with LOD simplification (PERF-03)
             var meshes: [(vertices: [StrokeVertex], isEraser: Bool)] = []
 
-            for id in activeIDs {
-                guard let cached = strokeCache[id] else { continue }
-                let points = cached.points
-                guard points.count >= 2 else { continue }
+            for record in visibleRecords {
+                let rawPoints = decodePoints(record.pointsBlob)
+                guard rawPoints.count >= 2 else { continue }
 
-                let positions = points.map { SIMD2<Double>($0.x, $0.y) }
-                let widths = (0..<points.count).map {
-                    CurveFitter.strokeWidth(at: $0, points: points)
+                var positions = rawPoints.map { SIMD2<Double>($0.x, $0.y) }
+
+                // Apply LOD simplification before mesh generation (PERF-03)
+                if lodBucket != .full {
+                    positions = StrokeLOD.simplify(points: positions, epsilon: epsilon)
+                    guard positions.count >= 2 else { continue }
+                }
+
+                // Reconstruct StrokePoints for width calculation
+                let strokePoints = rawPoints.map { raw in
+                    StrokePoint(x: raw.x, y: raw.y, timestamp: 0,
+                                pressure: raw.pressure, touchType: .finger,
+                                altitude: .pi / 2, azimuth: 0)
+                }
+
+                // Use cached points for width if available, else reconstruct
+                let cachedData = strokeCache[record.id]
+                let pointsForWidth = cachedData?.points ?? strokePoints
+
+                let widths = (0..<pointsForWidth.count).map {
+                    CurveFitter.strokeWidth(at: $0, points: pointsForWidth)
                 }
                 let smoothed = CurveFitter.catmullRomSpline(points: positions)
                 let smoothedWidths = interpolateWidths(
                     original: widths,
-                    originalCount: positions.count,
+                    originalCount: pointsForWidth.count,
                     smoothedCount: smoothed.count
                 )
                 let color = SIMD4<Float>(0.1, 0.1, 0.1, 1.0)
@@ -280,12 +391,72 @@ struct CanvasMetalView: UIViewRepresentable {
                     camera: camera,
                     color: color
                 )
-                meshes.append((vertices: vertices, isEraser: cached.isEraser))
+                meshes.append((vertices: vertices, isEraser: record.isEraser))
             }
 
             renderer?.clearOffscreenTexture()
             if !meshes.isEmpty {
                 renderer?.batchCommit(strokes: meshes)
+            }
+        }
+
+        // MARK: - Viewport-Driven Incremental Loading (PERS-04)
+
+        /// Checks whether the viewport has moved enough to warrant a new DB query.
+        ///
+        /// Called from `draw(in:)` every frame, but debounced to at most once per 100 ms.
+        /// Triggers an async DB load when center moves > 25% of viewport size or zoom
+        /// changes > 20%. Merges new records and rebuilds the offscreen texture.
+        private func checkViewportLoad() {
+            let now = Date.timeIntervalSinceReferenceDate
+            guard now - lastQueryTime >= queryDebounceInterval else { return }
+
+            let vpSize = viewportSize()
+            let vpW = Double(vpSize.x) / camera.z  // viewport width in world units
+            let vpH = Double(vpSize.y) / camera.z  // viewport height in world units
+
+            let centerMoved = abs(camera.x - lastViewportCenter.x) > vpW * viewportQueryThreshold
+                           || abs(camera.y - lastViewportCenter.y) > vpH * viewportQueryThreshold
+            let zoomChanged = abs(camera.z - lastViewportZoom) / max(lastViewportZoom, 1e-9) > 0.20
+
+            guard centerMoved || zoomChanged else { return }
+
+            lastQueryTime = now
+            lastViewportCenter = SIMD2<Double>(camera.x, camera.y)
+            lastViewportZoom = camera.z
+
+            // Compute world-space viewport rect
+            let halfW = vpW / 2.0
+            let halfH = vpH / 2.0
+            let viewportRect = CGRect(
+                x: camera.x - halfW,
+                y: camera.y - halfH,
+                width: vpW,
+                height: vpH
+            )
+
+            Task { [weak self] in
+                guard let self = self, let db = self.database else { return }
+                do {
+                    let newRecords = try await db.loadStrokes(in: viewportRect)
+                    await MainActor.run {
+                        // Merge: add records not already present (dedup by ID)
+                        var changed = false
+                        for record in newRecords {
+                            if self.allStrokeRecords[record.id] == nil {
+                                self.allStrokeRecords[record.id] = record
+                                changed = true
+                            }
+                        }
+                        if changed {
+                            let activeIDs = self.undoRedoStack.allActiveIDs
+                            let activeRecords = activeIDs.compactMap { self.allStrokeRecords[$0] }
+                            self.rebuildOffscreenTexture(from: activeRecords)
+                        }
+                    }
+                } catch {
+                    // Non-fatal: viewport load failure leaves existing strokes visible
+                }
             }
         }
 
@@ -300,6 +471,9 @@ struct CanvasMetalView: UIViewRepresentable {
         // MARK: - MTKViewDelegate
 
         func draw(in view: MTKView) {
+            // Check for viewport-driven incremental loading (PERS-04)
+            checkViewportLoad()
+
             // Step 1: Check for completed stroke and commit to offscreen texture
             if let completedPoints = inputHandler.consumeCompletedStroke() {
                 if completedPoints.count >= 2 {
@@ -330,6 +504,25 @@ struct CanvasMetalView: UIViewRepresentable {
                         do {
                             let id = try await db.saveStroke(points: pointsCopy, isEraser: isEraser)
                             await MainActor.run {
+                                // Build bounding box for the new StrokeRecord
+                                var minX = pointsCopy.first?.x ?? 0
+                                var maxX = pointsCopy.first?.x ?? 0
+                                var minY = pointsCopy.first?.y ?? 0
+                                var maxY = pointsCopy.first?.y ?? 0
+                                for p in pointsCopy {
+                                    if p.x < minX { minX = p.x }
+                                    if p.x > maxX { maxX = p.x }
+                                    if p.y < minY { minY = p.y }
+                                    if p.y > maxY { maxY = p.y }
+                                }
+                                let record = StrokeRecord(
+                                    id: id,
+                                    isEraser: isEraser,
+                                    pointsBlob: encodePoints(pointsCopy),
+                                    minX: minX, maxX: maxX,
+                                    minY: minY, maxY: maxY
+                                )
+                                self.allStrokeRecords[id] = record
                                 self.strokeCache[id] = (points: pointsCopy, isEraser: isEraser)
                                 self.redoCache.removeAll()   // New stroke clears redo cache too
                                 self.undoRedoStack.commitStroke(id: id)
@@ -379,6 +572,16 @@ struct CanvasMetalView: UIViewRepresentable {
         }
 
         // MARK: - Private helpers
+
+        /// Returns the current viewport size in pixels from the MTKView drawable size.
+        ///
+        /// Falls back to (1024, 1366) if the view is not yet attached (iPad Pro 12.9" default).
+        private func viewportSize() -> SIMD2<Float> {
+            if let size = mtkView?.drawableSize, size.width > 0 {
+                return SIMD2<Float>(Float(size.width), Float(size.height))
+            }
+            return SIMD2<Float>(1024, 1366) // iPad Pro fallback
+        }
 
         /// Linear interpolation of widths from original point count to smoothed point count.
         ///
