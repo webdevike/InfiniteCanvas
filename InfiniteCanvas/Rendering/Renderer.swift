@@ -208,6 +208,70 @@ final class Renderer: NSObject, MTKViewDelegate {
     func clearActiveStroke() {
         activeStrokeVertices = nil
     }
+
+    /// Renders multiple strokes into the offscreen texture using a single command buffer.
+    ///
+    /// This is used during undo/redo rebuild and canvas restore on launch. Calling
+    /// `commitStroke()` N times would create N separate command buffers; `batchCommit`
+    /// consolidates all draw calls into one, significantly reducing GPU overhead.
+    ///
+    /// - Important: Call `clearOffscreenTexture()` before this to reset the canvas.
+    ///
+    /// - Parameter strokes: Array of (vertices, isEraser) tuples in draw order (oldest first).
+    func batchCommit(strokes: [(vertices: [StrokeVertex], isEraser: Bool)]) {
+        guard !strokes.isEmpty, let offscreen = offscreenTexture else { return }
+
+        guard let commandBuffer = commandQueue.makeCommandBuffer() else { return }
+
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = offscreen
+        pass.colorAttachments[0].loadAction = .load    // Preserve existing content
+        pass.colorAttachments[0].storeAction = .store
+
+        guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else {
+            commandBuffer.commit()
+            return
+        }
+
+        var vp = viewportSize
+        for stroke in strokes {
+            guard !stroke.vertices.isEmpty else { continue }
+            let byteCount = stroke.vertices.count * MemoryLayout<StrokeVertex>.stride
+            guard let buffer = device.makeBuffer(bytes: stroke.vertices,
+                                                 length: byteCount,
+                                                 options: .storageModeShared) else { continue }
+            let pipeline = stroke.isEraser ? eraserPipelineState : penPipelineState
+            encoder.setRenderPipelineState(pipeline)
+            encoder.setVertexBuffer(buffer, offset: 0, index: 0)
+            encoder.setVertexBytes(&vp, length: MemoryLayout<SIMD2<Float>>.stride, index: 1)
+            encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: stroke.vertices.count)
+        }
+
+        encoder.endEncoding()
+        commandBuffer.commit()
+    }
+
+    /// Clears the offscreen texture to transparent black.
+    ///
+    /// Used before `batchCommit()` during undo/redo rebuild or canvas restore so that
+    /// previously accumulated strokes are fully removed before re-drawing.
+    func clearOffscreenTexture() {
+        guard let offscreen = offscreenTexture,
+              let commandBuffer = commandQueue.makeCommandBuffer() else { return }
+
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = offscreen
+        pass.colorAttachments[0].loadAction = .clear    // Erase all existing content
+        pass.colorAttachments[0].storeAction = .store
+        pass.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 0)
+
+        guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else {
+            commandBuffer.commit()
+            return
+        }
+        encoder.endEncoding()
+        commandBuffer.commit()
+    }
 }
 
 // MARK: - Errors

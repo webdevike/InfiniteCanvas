@@ -58,6 +58,27 @@ struct UndoRedoStack {
         return id
     }
 
+    // MARK: - ID Management
+
+    /// Replaces a stale stroke ID in the undo stack with a new one.
+    ///
+    /// Used after `redo()` when a stroke is re-saved to the database and receives
+    /// a new row ID. The undo stack is searched from the end (most likely location)
+    /// for efficiency. If `old` is not found, this is a no-op.
+    ///
+    /// - Parameters:
+    ///   - old: The stale ID to replace (from before deletion).
+    ///   - new: The fresh database row ID from the re-save.
+    mutating func replaceID(old: Int64, new: Int64) {
+        // Search from end — redo-restored IDs are at the top of the stack
+        for i in stride(from: undoStack.count - 1, through: 0, by: -1) {
+            if undoStack[i] == old {
+                undoStack[i] = new
+                return
+            }
+        }
+    }
+
     // MARK: - Queries
 
     /// All stroke IDs currently in the undo stack, in insertion order (oldest first).

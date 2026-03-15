@@ -21,6 +21,14 @@ final class CanvasTouchView: MTKView {
     /// since the Coordinator owns both the view and the handler.
     weak var inputHandler: InputHandler?
 
+    // MARK: - System gesture suppression
+
+    /// Suppress iOS three-finger system gestures (undo/redo UI badge) so our
+    /// custom three-finger tap recognizer receives the event uncontested.
+    override var editingInteractionConfiguration: UIEditingInteractionConfiguration {
+        return .none
+    }
+
     // MARK: - Touch overrides
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
