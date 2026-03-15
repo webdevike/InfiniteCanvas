@@ -13,7 +13,7 @@ Four phases build the app from the ground up along the dependency graph that Met
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Camera system, Metal scaffold, on-demand rendering, and Double/Float coordinate boundary established
-- [ ] **Phase 2: Input Pipeline** - Touch disambiguation, coalesced/predicted Apple Pencil input, and full gesture handling
+- [x] **Phase 2: Input Pipeline** - Touch disambiguation, coalesced/predicted Apple Pencil input, and full gesture handling (completed 2026-03-15)
 - [ ] **Phase 3: Stroke Rendering + Tools** - Two-pass Metal rendering, Catmull-Rom stroke pipeline, eraser blend mode, and SwiftUI toolbar
 - [ ] **Phase 4: Persistence + Performance** - SQLite R-tree persistence, viewport culling, LOD, LRU cache, and undo/redo
 
@@ -45,7 +45,7 @@ Plans:
   3. First-touch lock is instant — once a gesture type is determined at touchesBegan, it cannot change mid-gesture
   4. Apple Pencil draws immediately without any disambiguation delay
   5. Predicted touch points are held in a separate buffer and fully replaced (not appended) on each frame
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 02-01-PLAN.md — TDD StrokePoint model + InputHandler disambiguation/buffer logic
@@ -83,6 +83,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete    | 2026-03-15 |
-| 2. Input Pipeline | 1/2 | In Progress|  |
+| 2. Input Pipeline | 1/2 | Complete    | 2026-03-15 |
 | 3. Stroke Rendering + Tools | 0/TBD | Not started | - |
 | 4. Persistence + Performance | 0/TBD | Not started | - |
