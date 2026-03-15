@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Xcode project, Camera model (TDD), CameraUniforms struct
+- [x] 01-01-PLAN.md — Xcode project, Camera model (TDD), CameraUniforms struct
 - [ ] 01-02-PLAN.md — Metal renderer, UIViewRepresentable, gestures, fullscreen UX
 
 ### Phase 2: Input Pipeline
@@ -78,7 +78,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Planning complete | - |
+| 1. Foundation | 1/2 | Executing | - |
 | 2. Input Pipeline | 0/TBD | Not started | - |
 | 3. Stroke Rendering + Tools | 0/TBD | Not started | - |
 | 4. Persistence + Performance | 0/TBD | Not started | - |

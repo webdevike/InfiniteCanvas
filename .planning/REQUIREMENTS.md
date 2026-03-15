@@ -19,8 +19,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **CAM-01**: User can pan the canvas infinitely with two-finger drag
 - [ ] **CAM-02**: User can zoom in/out infinitely with pinch gesture (keeping pinch center fixed)
-- [ ] **CAM-03**: Camera uses Double-precision world coordinates to prevent jitter at extreme zoom
-- [ ] **CAM-04**: Camera transforms apply as GPU uniform with camera-relative Float coordinates
+- [x] **CAM-03**: Camera uses Double-precision world coordinates to prevent jitter at extreme zoom
+- [x] **CAM-04**: Camera transforms apply as GPU uniform with camera-relative Float coordinates
 
 ### Input
 
@@ -116,8 +116,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RNDR-04 | Phase 1 | Pending |
 | CAM-01 | Phase 1 | Pending |
 | CAM-02 | Phase 1 | Pending |
-| CAM-03 | Phase 1 | Pending |
-| CAM-04 | Phase 1 | Pending |
+| CAM-03 | Phase 1 | Complete |
+| CAM-04 | Phase 1 | Complete |
 | UX-01 | Phase 1 | Pending |
 | INPT-01 | Phase 2 | Pending |
 | INPT-02 | Phase 2 | Pending |

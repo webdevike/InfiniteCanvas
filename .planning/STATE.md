@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-15T20:29:54.809Z"
-last_activity: 2026-03-15 — Roadmap created
+status: executing
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-03-15T20:46:01Z"
+last_activity: 2026-03-15 — Plan 01-01 executed (Camera model + CameraUniforms)
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  total_plans: 2
+  completed_plans: 1
+  percent: 12
 ---
 
 # Project State
@@ -26,28 +26,28 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 ## Current Position
 
 Phase: 1 of 4 (Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-15 — Roadmap created
+Plan: 1 of 2 in current phase
+Status: Executing
+Last activity: 2026-03-15 — Plan 01-01 executed (Camera model + CameraUniforms)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 12%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: 0 hours
+- Total plans completed: 1
+- Average duration: 3min
+- Total execution time: 0.05 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1. Foundation | 1/2 | 3min | 3min |
 
 **Recent Trend:**
-- Last 5 plans: —
-- Trend: —
+- Last 5 plans: 01-01 (3min)
+- Trend: starting
 
 *Updated after each plan completion*
 
@@ -62,6 +62,9 @@ Recent decisions affecting current work:
 - Foundation: MTKView on-demand rendering (isPaused=true) must be set at Metal setup, not added later
 - Foundation: SQLite R-tree must use rtree_i32 (scaled integers) not standard rtree — Float32 precision causes incorrect culling at extreme canvas positions
 - Foundation: Triple-buffer semaphore (DispatchSemaphore value:3) must be built into initial Metal setup
+- 01-01: Camera uses Double for x/y/z -- Float conversion only at GPU boundary via CameraUniforms
+- 01-01: Pan divides screen delta by zoom; zoom preserves world point under pinch center
+- 01-01: No zoom limits enforced -- infinite zoom in both directions
 
 ### Pending Todos
 
@@ -73,6 +76,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T20:29:54.807Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-foundation/01-CONTEXT.md
+Last session: 2026-03-15T20:46:01Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: .planning/phases/01-foundation/01-02-PLAN.md
