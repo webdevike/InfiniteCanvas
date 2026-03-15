@@ -26,6 +26,9 @@
 		A10000030000000000000002 /* CurveFitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000002 /* CurveFitter.swift */; };
 		A10000030000000000000003 /* MeshGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000003 /* MeshGenerator.swift */; };
 		A10000030000000000000004 /* StrokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000004 /* StrokeTests.swift */; };
+		A10000040000000000000001 /* ToolState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* ToolState.swift */; };
+		A10000040000000000000002 /* ToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000002 /* ToolbarView.swift */; };
+		A10000040000000000000003 /* ToolStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000003 /* ToolStateTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,6 +61,9 @@
 		A20000030000000000000002 /* CurveFitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurveFitter.swift; sourceTree = "<group>"; };
 		A20000030000000000000003 /* MeshGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshGenerator.swift; sourceTree = "<group>"; };
 		A20000030000000000000004 /* StrokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeTests.swift; sourceTree = "<group>"; };
+		A20000040000000000000001 /* ToolState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolState.swift; sourceTree = "<group>"; };
+		A20000040000000000000002 /* ToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarView.swift; sourceTree = "<group>"; };
+		A20000040000000000000003 /* ToolStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolStateTests.swift; sourceTree = "<group>"; };
 		A20000010000000000000020 /* InfiniteCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InfiniteCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000010000000000000021 /* InfiniteCanvasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InfiniteCanvasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -97,6 +103,7 @@
 				A70000010000000000000005 /* Rendering */,
 				A70000010000000000000008 /* Input */,
 				A70000010000000000000009 /* Stroke */,
+				A70000010000000000000010 /* UI */,
 			);
 			path = InfiniteCanvas;
 			sourceTree = "<group>";
@@ -138,6 +145,7 @@
 				A20000010000000000000012 /* FullscreenTests.swift */,
 				A20000020000000000000003 /* InputHandlerTests.swift */,
 				A20000030000000000000004 /* StrokeTests.swift */,
+				A20000040000000000000003 /* ToolStateTests.swift */,
 			);
 			path = InfiniteCanvasTests;
 			sourceTree = "<group>";
@@ -169,6 +177,15 @@
 				A20000030000000000000003 /* MeshGenerator.swift */,
 			);
 			path = Stroke;
+			sourceTree = "<group>";
+		};
+		A70000010000000000000010 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				A20000040000000000000001 /* ToolState.swift */,
+				A20000040000000000000002 /* ToolbarView.swift */,
+			);
+			path = UI;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -283,6 +300,8 @@
 				A10000030000000000000001 /* StrokeVertex.swift in Sources */,
 				A10000030000000000000002 /* CurveFitter.swift in Sources */,
 				A10000030000000000000003 /* MeshGenerator.swift in Sources */,
+				A10000040000000000000001 /* ToolState.swift in Sources */,
+				A10000040000000000000002 /* ToolbarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -295,6 +314,7 @@
 				A10000010000000000000012 /* FullscreenTests.swift in Sources */,
 				A10000020000000000000003 /* InputHandlerTests.swift in Sources */,
 				A10000030000000000000004 /* StrokeTests.swift in Sources */,
+				A10000040000000000000003 /* ToolStateTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
