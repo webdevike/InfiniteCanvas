@@ -29,6 +29,8 @@
 		A10000040000000000000001 /* ToolState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000001 /* ToolState.swift */; };
 		A10000040000000000000002 /* ToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000002 /* ToolbarView.swift */; };
 		A10000040000000000000003 /* ToolStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000003 /* ToolStateTests.swift */; };
+		A10000040000000000000004 /* RenderPipelineFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000004 /* RenderPipelineFactory.swift */; };
+		A10000040000000000000005 /* OffscreenTexture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000040000000000000005 /* OffscreenTexture.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,6 +66,8 @@
 		A20000040000000000000001 /* ToolState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolState.swift; sourceTree = "<group>"; };
 		A20000040000000000000002 /* ToolbarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarView.swift; sourceTree = "<group>"; };
 		A20000040000000000000003 /* ToolStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolStateTests.swift; sourceTree = "<group>"; };
+		A20000040000000000000004 /* RenderPipelineFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderPipelineFactory.swift; sourceTree = "<group>"; };
+		A20000040000000000000005 /* OffscreenTexture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OffscreenTexture.swift; sourceTree = "<group>"; };
 		A20000010000000000000020 /* InfiniteCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InfiniteCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000010000000000000021 /* InfiniteCanvasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InfiniteCanvasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -133,6 +137,8 @@
 				A20000010000000000000005 /* Renderer.swift */,
 				A20000010000000000000006 /* Shaders.metal */,
 				A20000010000000000000007 /* CanvasMetalView.swift */,
+				A20000040000000000000004 /* RenderPipelineFactory.swift */,
+				A20000040000000000000005 /* OffscreenTexture.swift */,
 			);
 			path = Rendering;
 			sourceTree = "<group>";
@@ -302,6 +308,8 @@
 				A10000030000000000000003 /* MeshGenerator.swift in Sources */,
 				A10000040000000000000001 /* ToolState.swift in Sources */,
 				A10000040000000000000002 /* ToolbarView.swift in Sources */,
+				A10000040000000000000004 /* RenderPipelineFactory.swift in Sources */,
+				A10000040000000000000005 /* OffscreenTexture.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

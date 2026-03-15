@@ -1,4 +1,5 @@
 import XCTest
+import Metal
 @testable import InfiniteCanvas
 
 final class ToolStateTests: XCTestCase {
@@ -17,9 +18,15 @@ final class ToolStateTests: XCTestCase {
         XCTAssertEqual(state.activeTool, .pen)
     }
 
-    func testEraserPipelineBlend() {
-        // Placeholder — will validate RenderPipelineFactory once it exists.
-        // This test will be updated in Task 2 to exercise the Metal pipeline factory.
-        XCTAssertTrue(true)
+    func testEraserPipelineBlend() throws {
+        // Validate that RenderPipelineFactory compiles and creates a valid eraser pipeline.
+        // On the simulator, MTLCreateSystemDefaultDevice() may return nil — skip in that case.
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("No Metal device available")
+        }
+
+        let library = try device.makeDefaultLibrary(bundle: Bundle.main)
+        let eraserPipeline = try RenderPipelineFactory.makeEraserPipelineState(device: device, library: library)
+        XCTAssertNotNil(eraserPipeline, "Eraser pipeline state must be non-nil")
     }
 }
