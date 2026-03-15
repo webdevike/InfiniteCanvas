@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Camera system, Metal scaffold, on-demand rendering, and Double/Float coordinate boundary established
 - [x] **Phase 2: Input Pipeline** - Touch disambiguation, coalesced/predicted Apple Pencil input, and full gesture handling (completed 2026-03-15)
-- [ ] **Phase 3: Stroke Rendering + Tools** - Two-pass Metal rendering, Catmull-Rom stroke pipeline, eraser blend mode, and SwiftUI toolbar
+- [x] **Phase 3: Stroke Rendering + Tools** - Two-pass Metal rendering, Catmull-Rom stroke pipeline, eraser blend mode, and SwiftUI toolbar (completed 2026-03-15)
 - [ ] **Phase 4: Persistence + Performance** - SQLite R-tree persistence, viewport culling, LOD, LRU cache, and undo/redo
 
 ## Phase Details
@@ -61,7 +61,7 @@ Plans:
   3. Sharp angle reversals in a stroke do not produce spike artifacts (miter limit enforced with bevel fallback)
   4. Completed strokes render to an offscreen accumulation texture; only the active stroke re-renders each frame
   5. Switching to the eraser tool and drawing over existing strokes removes them cleanly using blend mode rendering
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 03-01-PLAN.md — TDD stroke geometry pipeline: CurveFitter, MeshGenerator, StrokeVertex
@@ -89,5 +89,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete    | 2026-03-15 |
 | 2. Input Pipeline | 2/2 | Complete    | 2026-03-15 |
-| 3. Stroke Rendering + Tools | 2/3 | In Progress|  |
+| 3. Stroke Rendering + Tools | 3/3 | Complete   | 2026-03-15 |
 | 4. Persistence + Performance | 0/TBD | Not started | - |

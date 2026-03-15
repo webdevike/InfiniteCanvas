@@ -10,8 +10,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Rendering
 
 - [x] **RNDR-01**: App launches with a Metal-backed full-screen canvas at 60fps+ on iPad
-- [ ] **RNDR-02**: Completed strokes render to an offscreen accumulation texture (two-pass rendering)
-- [ ] **RNDR-03**: Only the active in-progress stroke re-renders each frame
+- [x] **RNDR-02**: Completed strokes render to an offscreen accumulation texture (two-pass rendering)
+- [x] **RNDR-03**: Only the active in-progress stroke re-renders each frame
 - [x] **RNDR-04**: MTKView uses on-demand rendering (isPaused=true) to preserve battery
 - [x] **RNDR-05**: Strokes render as variable-width triangle strip meshes on GPU
 
@@ -126,8 +126,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INPT-05 | Phase 2 | Complete |
 | INPT-06 | Phase 2 | Complete |
 | INPT-07 | Phase 2 | Complete |
-| RNDR-02 | Phase 3 | Pending |
-| RNDR-03 | Phase 3 | Pending |
+| RNDR-02 | Phase 3 | Complete |
+| RNDR-03 | Phase 3 | Complete |
 | RNDR-05 | Phase 3 | Complete |
 | STRK-01 | Phase 3 | Complete |
 | STRK-02 | Phase 3 | Complete |
