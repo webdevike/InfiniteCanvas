@@ -22,6 +22,10 @@
 		A10000020000000000000002 /* InputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000002 /* InputHandler.swift */; };
 		A10000020000000000000003 /* InputHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000003 /* InputHandlerTests.swift */; };
 		A10000020000000000000004 /* CanvasTouchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000020000000000000004 /* CanvasTouchView.swift */; };
+		A10000030000000000000001 /* StrokeVertex.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000001 /* StrokeVertex.swift */; };
+		A10000030000000000000002 /* CurveFitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000002 /* CurveFitter.swift */; };
+		A10000030000000000000003 /* MeshGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000003 /* MeshGenerator.swift */; };
+		A10000030000000000000004 /* StrokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000030000000000000004 /* StrokeTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,6 +54,10 @@
 		A20000020000000000000002 /* InputHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputHandler.swift; sourceTree = "<group>"; };
 		A20000020000000000000003 /* InputHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputHandlerTests.swift; sourceTree = "<group>"; };
 		A20000020000000000000004 /* CanvasTouchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasTouchView.swift; sourceTree = "<group>"; };
+		A20000030000000000000001 /* StrokeVertex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeVertex.swift; sourceTree = "<group>"; };
+		A20000030000000000000002 /* CurveFitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurveFitter.swift; sourceTree = "<group>"; };
+		A20000030000000000000003 /* MeshGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshGenerator.swift; sourceTree = "<group>"; };
+		A20000030000000000000004 /* StrokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeTests.swift; sourceTree = "<group>"; };
 		A20000010000000000000020 /* InfiniteCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InfiniteCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000010000000000000021 /* InfiniteCanvasTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InfiniteCanvasTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -88,6 +96,7 @@
 				A70000010000000000000004 /* Model */,
 				A70000010000000000000005 /* Rendering */,
 				A70000010000000000000008 /* Input */,
+				A70000010000000000000009 /* Stroke */,
 			);
 			path = InfiniteCanvas;
 			sourceTree = "<group>";
@@ -128,6 +137,7 @@
 				A20000010000000000000011 /* RendererTests.swift */,
 				A20000010000000000000012 /* FullscreenTests.swift */,
 				A20000020000000000000003 /* InputHandlerTests.swift */,
+				A20000030000000000000004 /* StrokeTests.swift */,
 			);
 			path = InfiniteCanvasTests;
 			sourceTree = "<group>";
@@ -149,6 +159,16 @@
 				A20000020000000000000004 /* CanvasTouchView.swift */,
 			);
 			path = Input;
+			sourceTree = "<group>";
+		};
+		A70000010000000000000009 /* Stroke */ = {
+			isa = PBXGroup;
+			children = (
+				A20000030000000000000001 /* StrokeVertex.swift */,
+				A20000030000000000000002 /* CurveFitter.swift */,
+				A20000030000000000000003 /* MeshGenerator.swift */,
+			);
+			path = Stroke;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -260,6 +280,9 @@
 				A10000020000000000000001 /* StrokePoint.swift in Sources */,
 				A10000020000000000000002 /* InputHandler.swift in Sources */,
 				A10000020000000000000004 /* CanvasTouchView.swift in Sources */,
+				A10000030000000000000001 /* StrokeVertex.swift in Sources */,
+				A10000030000000000000002 /* CurveFitter.swift in Sources */,
+				A10000030000000000000003 /* MeshGenerator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,6 +294,7 @@
 				A10000010000000000000011 /* RendererTests.swift in Sources */,
 				A10000010000000000000012 /* FullscreenTests.swift in Sources */,
 				A10000020000000000000003 /* InputHandlerTests.swift in Sources */,
+				A10000030000000000000004 /* StrokeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
