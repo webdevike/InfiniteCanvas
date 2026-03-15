@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-03-15T23:41:40.613Z"
+stopped_at: Completed 04-04-PLAN.md
+last_updated: "2026-03-15T23:47:09.631Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
   percent: 100
 ---
 
@@ -59,6 +59,7 @@ Progress: [██████████] 100%
 | Phase 04-persistence-performance P02 | 3min | 2 tasks | 5 files |
 | Phase 04-persistence-performance P01 | 48min | 2 tasks | 3 files |
 | Phase 04-persistence-performance P03 | 8min | 2 tasks | 5 files |
+| Phase 04-persistence-performance P04 | 3min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -102,6 +103,10 @@ Recent decisions affecting current work:
 - [Phase 04-03]: redoCache uses old Int64 key; replaceID(old:new:) swaps stale ID in undoStack after redo re-save
 - [Phase 04-03]: batchCommit uses .load on offscreen texture; clearOffscreenTexture called separately before batch rebuild
 - [Phase 04-03]: DB saves fire-and-forget via Task; MainActor.run updates undo stack inside Task — draw thread never blocked
+- [Phase 04-04]: allStrokeRecords [Int64: StrokeRecord] as primary store alongside strokeCache — records carry bounding box for ViewportCuller without re-decoding BLOB
+- [Phase 04-04]: rebuildOffscreenTexture(from: [StrokeRecord]) takes records not IDs — callers construct filtered slice; rebuild stays stateless
+- [Phase 04-04]: checkViewportLoad debounce: 100ms interval + 25% center / 20% zoom threshold for incremental DB loading without thrash
+- [Phase 04-04]: TileCache grouping uses record.minX/minY — consistent with rtree spatial indexing
 
 ### Pending Todos
 
@@ -113,6 +118,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T23:41:40.610Z
-Stopped at: Completed 04-03-PLAN.md
+Last session: 2026-03-15T23:47:09.629Z
+Stopped at: Completed 04-04-PLAN.md
 Resume file: None
