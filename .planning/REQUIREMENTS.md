@@ -43,8 +43,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TOOL-01**: User can switch between pen and eraser via SwiftUI toolbar
 - [x] **TOOL-02**: Eraser strokes remove underlying content using blend mode rendering
-- [ ] **TOOL-03**: User can undo the last stroke with two-finger tap gesture
-- [ ] **TOOL-04**: User can redo with three-finger tap gesture
+- [x] **TOOL-03**: User can undo the last stroke with two-finger tap gesture
+- [x] **TOOL-04**: User can redo with three-finger tap gesture
 
 ### Performance
 
@@ -58,12 +58,12 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PERS-01**: Strokes persist to SQLite database on completion (background queue)
 - [x] **PERS-02**: SQLite R*Tree virtual table enables spatial queries for viewport loading
 - [x] **PERS-03**: Stroke points are stored as packed BLOB data for efficient I/O
-- [ ] **PERS-04**: Strokes load on demand per viewport when navigating the canvas
+- [x] **PERS-04**: Strokes load on demand per viewport when navigating the canvas
 
 ### UX
 
 - [x] **UX-01**: App runs fullscreen with hidden status bar and auto-hidden home indicator
-- [ ] **UX-02**: Drawing preserved across app launches (kill and relaunch restores canvas)
+- [x] **UX-02**: Drawing preserved across app launches (kill and relaunch restores canvas)
 
 ## v2 Requirements
 
@@ -138,14 +138,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PERS-01 | Phase 4 | Complete |
 | PERS-02 | Phase 4 | Complete |
 | PERS-03 | Phase 4 | Complete |
-| PERS-04 | Phase 4 | Pending |
+| PERS-04 | Phase 4 | Complete |
 | PERF-01 | Phase 4 | Complete |
 | PERF-02 | Phase 4 | Complete |
 | PERF-03 | Phase 4 | Complete |
 | PERF-04 | Phase 4 | Complete |
-| TOOL-03 | Phase 4 | Pending |
-| TOOL-04 | Phase 4 | Pending |
-| UX-02 | Phase 4 | Pending |
+| TOOL-03 | Phase 4 | Complete |
+| TOOL-04 | Phase 4 | Complete |
+| UX-02 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 34 total
