@@ -13,7 +13,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **RNDR-02**: Completed strokes render to an offscreen accumulation texture (two-pass rendering)
 - [ ] **RNDR-03**: Only the active in-progress stroke re-renders each frame
 - [x] **RNDR-04**: MTKView uses on-demand rendering (isPaused=true) to preserve battery
-- [ ] **RNDR-05**: Strokes render as variable-width triangle strip meshes on GPU
+- [x] **RNDR-05**: Strokes render as variable-width triangle strip meshes on GPU
 
 ### Camera
 
@@ -34,10 +34,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Strokes
 
-- [ ] **STRK-01**: Strokes are smoothed with centripetal Catmull-Rom curve fitting (alpha=0.5)
-- [ ] **STRK-02**: Stroke width varies by pressure (Apple Pencil) or velocity (finger)
-- [ ] **STRK-03**: Strokes have round caps at start/end
-- [ ] **STRK-04**: Stroke joins use miter with fallback to bevel at miter limit
+- [x] **STRK-01**: Strokes are smoothed with centripetal Catmull-Rom curve fitting (alpha=0.5)
+- [x] **STRK-02**: Stroke width varies by pressure (Apple Pencil) or velocity (finger)
+- [x] **STRK-03**: Strokes have round caps at start/end
+- [x] **STRK-04**: Stroke joins use miter with fallback to bevel at miter limit
 
 ### Tools
 
@@ -128,11 +128,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INPT-07 | Phase 2 | Complete |
 | RNDR-02 | Phase 3 | Pending |
 | RNDR-03 | Phase 3 | Pending |
-| RNDR-05 | Phase 3 | Pending |
-| STRK-01 | Phase 3 | Pending |
-| STRK-02 | Phase 3 | Pending |
-| STRK-03 | Phase 3 | Pending |
-| STRK-04 | Phase 3 | Pending |
+| RNDR-05 | Phase 3 | Complete |
+| STRK-01 | Phase 3 | Complete |
+| STRK-02 | Phase 3 | Complete |
+| STRK-03 | Phase 3 | Complete |
+| STRK-04 | Phase 3 | Complete |
 | TOOL-01 | Phase 3 | Pending |
 | TOOL-02 | Phase 3 | Pending |
 | PERS-01 | Phase 4 | Pending |

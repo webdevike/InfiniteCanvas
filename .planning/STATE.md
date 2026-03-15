@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-15T21:52:05.249Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-15T22:32:33.610Z"
 last_activity: 2026-03-15 — Plan 01-02 executed (Metal renderer + gestures + fullscreen)
 progress:
   total_phases: 4
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 7
+  completed_plans: 5
   percent: 100
 ---
 
@@ -53,6 +53,7 @@ Progress: [██████████] 100%
 | Phase 01-02 P02 | 3min | 3 tasks | 9 files |
 | Phase 02-input-pipeline P01 | 3min | 1 tasks | 4 files |
 | Phase 02-input-pipeline P02 | 4min | 2 tasks | 3 files |
+| Phase 03-stroke-rendering-tools P01 | 7min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,9 @@ Recent decisions affecting current work:
 - [Phase 02]: predictedPoints replaced via assignment (not append) each frame — guaranteed replacement semantics
 - [Phase 02]: CanvasTouchView uses preciseLocation for Pencil and location for finger — sub-pixel Apple Pencil accuracy without affecting finger behavior
 - [Phase 02]: InputHandler.camera synced after every pan/pinch delta — ensures screen-to-canvas conversion stays accurate during active navigation
+- [Phase 03-01]: Flat triangle list (.triangle) over triangle strip — avoids multi-draw-call complexity for caps; Phase 4 optimizes
+- [Phase 03-01]: MeshGenerator output order: caps first, strip quads second, bevel fill last — predictable index layout
+- [Phase 03-01]: CurveFitter velocity range: 50 units/sec = maxWidth, 500 units/sec = minWidth — iPad finger drawing speeds
 
 ### Pending Todos
 
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T21:48:36.693Z
-Stopped at: Completed 02-02-PLAN.md
+Last session: 2026-03-15T22:32:33.607Z
+Stopped at: Completed 03-01-PLAN.md
 Resume file: None
